@@ -71,11 +71,15 @@ Opdracht 7 is extra materiaal. Ben je met 1 t/m 6 klaar en heb je tijd over, ga 
 
 ```bash
 # Windows
-python -m venv .venv
+py -m venv .venv
 
 # macOS / Linux
 python3 -m venv .venv
 ```
+
+> **Windows: gebruik `py`, niet `python`.** `py` is de Python-launcher van Windows en werkt ook als Python niet in je PATH staat. Typ je toch `python` en krijg je `'python' is not recognized`, of opent de Microsoft Store? Dan staat Python niet in je PATH.
+>
+> **Werkt `py` ook niet?** Installeer Python opnieuw via [python.org](https://www.python.org/downloads/) en zet in het eerste scherm van de installer het vinkje **"Add python.exe to PATH"** aan. Sluit daarna VS Code helemaal af en open het opnieuw.
 
 Activeren:
 
@@ -99,6 +103,17 @@ Je ziet nu `(.venv)` voor je prompt staan. Gelukt!
 > ```powershell
 > Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 > ```
+>
+> **Tip voor VS Code:** druk op `Ctrl+Shift+P`, kies **"Python: Select Interpreter"** en selecteer de `.venv`. Daarna activeert VS Code de venv vanzelf in elke nieuwe terminal.
+>
+> **Noodoplossing als activeren echt niet lukt:** roep de Python uit je venv direct aan. Dit werkt altijd, ook zonder activeren:
+>
+> ```powershell
+> .venv\Scripts\python -m pip install -r requirements.txt
+> .venv\Scripts\python -m pytest
+> ```
+>
+> Dit is ook wat er gebeurt als VS Code of Copilot een lange regel als `& C:/Users/.../.venv/Scripts/python.exe -m pytest` voor je uitvoert. Het werkt, maar je moet het elke keer typen. Probeer liever eerst het activeren te repareren.
 
 ### 3. Installeer pytest
 

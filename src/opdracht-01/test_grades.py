@@ -3,12 +3,8 @@ from grades import is_sufficient, calculate_average, highest_grade, count_suffic
 
 # VOORBEELD - Deze test is al ingevuld om te laten zien hoe het werkt
 def test_voorbeeld_is_sufficient_geeft_true_bij_zeven():
-    # Arrange: zet je testdata klaar
-    grade = 7.0
-    # Act: roep de functie aan
-    result = is_sufficient(grade)
-    # Assert: controleer het resultaat
-    assert result is True
+
+    assert is_sufficient(7) is True
 
 
 def test_is_sufficient_geeft_false_bij_vier():
